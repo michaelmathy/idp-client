@@ -23,8 +23,6 @@ Requires Node.js 22.12 or later. Works with `import` and `require`.
    MY_APP_IDP_CLIENT_ID=<application GUID>
    MY_APP_IDP_REDIRECT_URI=https://myapp.example.com/auth/callback
    ```
-
-   `..._IDP_ALLOWED_EMAILS` is not needed: the IdP only signs in the selected users.
 3. Add the middleware **before** your routes and `express.static`:
 
    ```js

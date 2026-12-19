@@ -1,0 +1,34 @@
+{
+  "name": "idp-client",
+  "version": "0.1.0",
+  "description": "Sign-in for Express applications with a small OpenID Connect identity provider",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "types": "./src/index.d.ts",
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/michaelmathy/idp-client.git"
+  },
+  "scripts": {
+    "test": "node --test --test-timeout=30000 --test-force-exit test/*.test.js"
+  },
+  "dependencies": {
+    "jose": "^6.3.1",
+    "openid-client": "^6.9.1"
+  },
+  "devDependencies": {
+    "express": "^5.2.1",
+    "express4": "npm:express@^4.21.2"
+  }
+}

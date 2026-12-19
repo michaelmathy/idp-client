@@ -1,0 +1,14 @@
+node_modules/
+*.tgz
+*.log
+coverage/
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store

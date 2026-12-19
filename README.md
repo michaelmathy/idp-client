@@ -23,11 +23,12 @@ Requires Node.js 22.12 or later. Works with `import` and `require`.
    MY_APP_IDP_CLIENT_ID=<application GUID>
    MY_APP_IDP_REDIRECT_URI=https://myapp.example.com/auth/callback
    ```
-3. Add the middleware **before** your routes and `express.static`:
+3. Add the middleware **after** the frontend's static files and **before** your routes:
 
    ```js
    const { idpAuth } = require('idp-client'); // or: import { idpAuth } from 'idp-client';
 
+   app.use(express.static('public')); // no sign-in needed: must not contain private data
    app.use(idpAuth({ prefix: 'MY_APP' }));
 
    app.get('/api/me', (req, res) => res.json(req.user)); // { sub, email }
@@ -58,13 +59,17 @@ Sign out with a normal link: `<a href="/logout">Sign out</a>`.
 
 ### PWA
 
+Serve the frontend's files **before** `idpAuth`, as shown above. A service worker downloads them again when it updates.
+If that needed a sign-in, the update would fail for signed-out users and an installed app could stay on its old version.
+
 The service worker must leave the sign-in paths to the network. With `vite-plugin-pwa`:
 
 ```js
 workbox: { navigateFallbackDenylist: [/^\/login/, /^\/logout/, /^\/auth\//, /^\/api\//] }
 ```
 
-The manifest, service worker and icons are public, because browsers fetch them without cookies: `/manifest.json`,
+If you do mount `idpAuth` before the static files, to protect the pages too, these stay public because browsers may
+fetch them without cookies: `/manifest.json`,
 `/manifest.webmanifest`, `/site.webmanifest`, `/sw.js`, `/service-worker.js`, `/registerSW.js`, `/workbox-*.js`,
 `/favicon*`, `/apple-touch-icon*`, `/icon-*.png`, `/pwa-*.png` and `/icons/*`. Add others with `public`.
 
